@@ -18,6 +18,7 @@ public class ModEntry : Mod
     private BirthdayReminder birthdayReminder;
     private FestivalReminder festivalReminder;
     private WeatherReminder weatherReminder;
+    private TravellingCartReminder travellingCartReminder;
 
     public override void Entry(IModHelper helper)
     {
@@ -26,9 +27,12 @@ public class ModEntry : Mod
         birthdayReminder = new BirthdayReminder(helper,Config, Monitor);
         festivalReminder = new FestivalReminder(helper,Config, Monitor);
         weatherReminder = new WeatherReminder();
+        travellingCartReminder = new TravellingCartReminder(helper,Config);
         energyReminder.Initialize();
         birthdayReminder.Initialize();
         festivalReminder.Initialize();
+        travellingCartReminder.Initialise();
+
         Monitor.Log("Stardew Comforts loaded!", LogLevel.Info);
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
       
@@ -50,6 +54,18 @@ public class ModEntry : Mod
                 menu.height,
                 weatherReminder));
             Monitor.Log("Weather tab registered!", LogLevel.Info);
+
+            betterGameMenu.RegisterTab(
+                id: "StardewComforts.Crops",
+                order: 156,
+                getDisplayName: () => "Crop Calendar",
+                getIcon: () => (DrawCropIcon, true),
+                priority: 100,
+                getPageInstance: menu => new CropCalendarPage(
+                menu.xPositionOnScreen,
+                menu.yPositionOnScreen,
+                menu.width,
+                menu.height));
         }
         else {
             Monitor.Log("Better Game Menu not found!", LogLevel.Warn);
@@ -87,6 +103,13 @@ public class ModEntry : Mod
             setValue: value => Config.EnableFestivalReminders = value,
             name: () => "Festival reminders",
             tooltip: () => "Get reminded about upcoming festivals.");
+
+        configMenu.AddBoolOption(
+            ModManifest,
+            getValue: () => Config.EnableTravellingCartReminders,
+            setValue: value => Config.EnableTravellingCartReminders = value,
+            name: () => "Travelling Cart reminders",
+            tooltip: () => "Get reminded about the travelling cart (includes festivals).");
     
         configMenu.AddNumberOption(
             ModManifest,
@@ -125,5 +148,28 @@ public class ModEntry : Mod
             Game1.staminaRect,
             new Rectangle(centerX + 11, centerY - 1, 7, 2),
             Color.DarkGoldenrod);
+    }
+
+    private void DrawCropIcon(SpriteBatch batch, Rectangle bounds) {
+    Rectangle sourceRect = Game1.getSourceRectForStandardTileSheet(
+        Game1.objectSpriteSheet,
+        472,
+        16,
+        16 );
+
+    float scale = 3f;
+    Vector2 pos = new Vector2(
+        bounds.X + (bounds.Width - sourceRect.Width * scale) / 2f,
+        bounds.Y + (bounds.Height - sourceRect.Height * scale) / 2f);
+    batch.Draw(
+        Game1.objectSpriteSheet,
+        pos,
+        sourceRect,
+        Color.White,
+        0f,
+        Vector2.Zero,
+        scale,
+        SpriteEffects.None,
+        1f);
     }
 }

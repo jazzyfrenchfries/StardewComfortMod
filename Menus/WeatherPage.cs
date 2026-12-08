@@ -5,6 +5,7 @@ using StardewValley;
 using StardewValley.Menus;
 using StardewComforts.Features;
 using StardewValley.BellsAndWhistles;
+using xTile.Tiles;
 
 namespace StardewComforts.Menus;
 
@@ -35,11 +36,6 @@ public class WeatherPage : IClickableMenu
             _ => "Unknown"
         };
     }
-
-    private void DrawWeatherIcon(SpriteBatch b, string weather) {
-        
-    }
-
     private string GetWeatherDescription() {
         return weatherReminder.tomorrowWeather switch {
             "Sun" => "A lovely sunny day on the farm.",
@@ -71,11 +67,11 @@ public class WeatherPage : IClickableMenu
 
         int maxTextWidth = width - 128;
         float centerX = xPositionOnScreen + width / 2f;
-        DrawCenteredSpriteText(b, "Tomorrow's Weather", yPositionOnScreen + 40, maxTextWidth);
-        DrawCenteredSpriteText(b, GetWeatherName(), yPositionOnScreen + 120, maxTextWidth);
+        DrawCenteredSpriteText(b, "Tomorrow's Weather", yPositionOnScreen + 115, maxTextWidth);
+        DrawCenteredSpriteText(b, GetWeatherName(), yPositionOnScreen + 195, maxTextWidth);
         string wrappedDescription = Game1.parseText(GetWeatherDescription(), Game1.dialogueFont, maxTextWidth);
         Vector2 descSize = Game1.dialogueFont.MeasureString(wrappedDescription);
-        Vector2 descPos = new Vector2(centerX - descSize.X / 2f, yPositionOnScreen + 210);
+        Vector2 descPos = new Vector2(centerX - descSize.X / 2f, yPositionOnScreen + 275);
 
         Utility.drawTextWithShadow(
             b,
@@ -84,6 +80,5 @@ public class WeatherPage : IClickableMenu
             descPos,
             Game1.textColor
         );
-        DrawWeatherIcon(b, weatherReminder.tomorrowWeather);
     }
 }

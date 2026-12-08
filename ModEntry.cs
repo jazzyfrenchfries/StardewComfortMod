@@ -108,22 +108,22 @@ public class ModEntry : Mod
         batch.Draw(
             Game1.staminaRect,
             new Rectangle(centerX - size / 2, centerY - size / 2, size, size),
-            Color.Gold);
+            Color.DarkGoldenrod);
         batch.Draw(
             Game1.staminaRect,
             new Rectangle(centerX - 1, centerY - 18, 2, 7),
-            Color.Gold);
+            Color.DarkGoldenrod);
         batch.Draw(
             Game1.staminaRect,
             new Rectangle(centerX - 1, centerY + 11, 2, 7),
-            Color.Gold);
+            Color.DarkGoldenrod);
         batch.Draw(
             Game1.staminaRect,
             new Rectangle(centerX - 18, centerY - 1, 7, 2),
-            Color.Gold);
+            Color.DarkGoldenrod);
         batch.Draw(
             Game1.staminaRect,
             new Rectangle(centerX + 11, centerY - 1, 7, 2),
-            Color.Gold);
+            Color.DarkGoldenrod);
     }
 }

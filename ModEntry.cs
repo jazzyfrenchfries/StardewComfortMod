@@ -41,7 +41,7 @@ public class ModEntry : Mod
             id: "StardewComforts.Weather",
             order: 165,
             getDisplayName: () => "Weather",
-            getIcon: () => (DrawWeatherIcon, false),
+            getIcon: () => (DrawWeatherIcon, true),
             priority: 100,
             getPageInstance: menu => new WeatherPage(
                 menu.xPositionOnScreen,

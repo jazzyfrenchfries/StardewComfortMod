@@ -34,22 +34,56 @@ public class WeatherPage : IClickableMenu
             "Wedding" => "Wedding",
             _ => "Unknown"
         };
+    }
+
+    private void DrawWeatherIcon(SpriteBatch b, string weather) {
         
     }
 
+    private string GetWeatherDescription() {
+        return weatherReminder.tomorrowWeather switch {
+            "Sun" => "A lovely sunny day on the farm.",
+            "Rain" => "Rain will water your crops for you.",
+            "Storm" => "Stormy weather is on the way!",
+            "Wind" => "Expect windy weather tomorrow.",
+            "Snow" => "Snow is expected tomorrow.",
+            "GreenRain" => "Strange green rain is coming...",
+            "Festival" => "There's a festival happening tomorrow!",
+            "Wedding" => "There's a wedding happening tomorrow!",
+            _ => "The forecast is looking a little mysterious."
+        };
+    }
+
+    private void DrawCenteredSpriteText(SpriteBatch b, string text, int yPos, int maxWidth) {
+        int textWidth = SpriteText.getWidthOfString(text, maxWidth);
+        int centeredX = xPositionOnScreen + (width - textWidth) / 2;
+
+        SpriteText.drawString(
+            b,
+            text,
+            centeredX,
+            yPos,
+            width: maxWidth
+        );
+    }
     public override void draw(SpriteBatch b) {
         base.draw(b);
 
-        SpriteText.drawString(
-            b,
-            "Tomorrow's Weather",
-            xPositionOnScreen + 80,
-            yPositionOnScreen + 100);
+        int maxTextWidth = width - 128;
+        float centerX = xPositionOnScreen + width / 2f;
+        DrawCenteredSpriteText(b, "Tomorrow's Weather", yPositionOnScreen + 40, maxTextWidth);
+        DrawCenteredSpriteText(b, GetWeatherName(), yPositionOnScreen + 120, maxTextWidth);
+        string wrappedDescription = Game1.parseText(GetWeatherDescription(), Game1.dialogueFont, maxTextWidth);
+        Vector2 descSize = Game1.dialogueFont.MeasureString(wrappedDescription);
+        Vector2 descPos = new Vector2(centerX - descSize.X / 2f, yPositionOnScreen + 210);
 
-        SpriteText.drawString(
+        Utility.drawTextWithShadow(
             b,
-            GetWeatherName(),
-            xPositionOnScreen + 80,
-            yPositionOnScreen + 180);
+            wrappedDescription,
+            Game1.dialogueFont,
+            descPos,
+            Game1.textColor
+        );
+        DrawWeatherIcon(b, weatherReminder.tomorrowWeather);
     }
 }
